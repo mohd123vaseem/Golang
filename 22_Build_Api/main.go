@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"math/rand"
 	"net/http"
 	"strconv"
@@ -33,8 +34,38 @@ func (c *Course) IsEmpty() bool {
 }
 
 func main() {
-	fmt.Println("Building API - Models")
-	// serveHome()
+	fmt.Println("API - LearnCodeOnline.in")
+	r := mux.NewRouter()
+	//mux.NewRouter() is a constructor function from the gorilla/mux package that creates and 
+	//returns a brand-new, empty router instance (*mux.Router). It routes (dispatches) incoming HTTP requests 
+	// to their matching handler functions based on the URL path and HTTP method.
+	
+	//seeding
+	courses = append(courses, Course{CourseId: "2", CourseName: "ReactJS", CoursePrice: 299, Author: &Author{Fullname: "Mohd Vaseem", Website: "md.dev"}})
+	courses = append(courses, Course{CourseId: "4", CourseName: "MERN Stack", CoursePrice: 199, Author: &Author{Fullname: "Md Vaz", Website: "go.dev"}})
+
+	//routing
+	r.HandleFunc("/", serveHome).Methods("GET")
+	r.HandleFunc("/courses", getAllCourses).Methods("GET")
+	r.HandleFunc("/course/{id}", getOneCourse).Methods("GET")
+	r.HandleFunc("/course", createOneCourse).Methods("POST")
+	r.HandleFunc("/course/{id}", updateOneCourse).Methods("PUT")
+	r.HandleFunc("/course/{id}", deleteOneCourse).Methods("DELETE")
+
+	/*
+
+		r.HandleFunc(path, handler): Connects a URL path to a specific Go function (called a handler or controller).
+
+		{id} (Path Variable): A dynamic placeholder. Instead of writing separate routes for /course/1, /course/2, and /course/3, 
+		{id} captures whatever value is in that spot so getOneCourse can look it up.
+
+		.Methods("..."): Restricts the route to a specific HTTP verb. Notice that /course/{id} appears three times in your code 
+		because the HTTP method is different each time, the router knows which function to run
+	*/
+
+	// listen to a port
+	log.Fatal(http.ListenAndServe(":4000", r))
+	// server starts at port 4000 and hands all incoming traffic directly to your router r
 }
 
 //controller - file
@@ -102,7 +133,7 @@ func createOneCourse(w http.ResponseWriter, r *http.Request) {
 	course.CourseId = strconv.Itoa(rand.Intn(100))
 	courses = append(courses, course)
 
-	json.NewEncoder(w).Encode(course) 
+	json.NewEncoder(w).Encode(course)
 	return
 }
 
