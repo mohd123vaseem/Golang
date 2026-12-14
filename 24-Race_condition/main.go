@@ -30,6 +30,31 @@ func main() {
 
 	wg.Wait()                          // Wait for all goroutines to finish
 	fmt.Println("Final count:", count) // Always prints 1000.Without mutex you might not get 1000 everytime.
+
+	RW_Func()
 }
 
 //TO check if your code has race run it with this command : go run -race main.go ,this is the race flag
+
+
+func RW_Func() {
+	var rw sync.RWMutex
+	data := "initial"
+
+	// Writer: exclusive lock
+	rw.Lock()
+	data = "updated"
+	rw.Unlock()
+
+	// Reader: shared read lock (multiple readers can run concurrently)
+	rw.RLock()
+	fmt.Println("Read value:", data)
+	rw.RUnlock()
+}
+
+/*
+Multiple Readers Allowed (RLock() / RUnlock()): Many goroutines can hold a read lock at the exact same time, as long as no writer is currently modifying the data [00:16:43].
+
+Exclusive Writer (Lock() / Unlock()): When a goroutine needs to write (score = append(...), updating a map/config), it waits for active readers to finish and 
+then gets exclusive access—blocking both other writers and all readers until Unlock() is called
+*/
