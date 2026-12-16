@@ -35,7 +35,7 @@ Watch these sections:
 
 The playlist is a useful foundation, but it is not fully sufficient for interview preparation. Cover these topics separately:
 
-- [ ] **Interfaces:** implicit implementation, interface composition, nil interfaces
+- [ Done ] **Interfaces:** implicit implementation, interface composition, nil interfaces
 - [ ] **Error handling:** error wrapping, `errors.Is`, `errors.As`
 - [ ] **Context:** cancellation, deadlines, propagation
 - [ ] **Channels:** buffered vs. unbuffered, nil channels, closed channels, `select`
