@@ -117,7 +117,7 @@ ctx, cancel := context.WithCancel(parent)
 It returns:
 
 - `ctx`: The newly created child context.
-- `cancel`: A function used to cancel that context.
+### Important `cancel`: A function used to cancel that context. And releases rescources held by the context. 
 
 ### Example
 
